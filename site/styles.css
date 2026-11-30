@@ -1,0 +1,191 @@
+/* The Big Desktop Calendar: the page is a poster hung on a cobalt wall. */
+:root {
+  --wall: #2470C2;
+  --wall-deep: #1B5CA6;
+  --paper: #FFFFFF;
+  --ink: #0D6EB5;
+  --ink-soft: #4C86BF;
+  --shade: #DCEAF7;
+  --marker: #1E1C19;
+  --orange: #FF9A3C;
+  --lime: #A8E83A;
+  --purple: #B565E0;
+  --red: #FF5B5B;
+  --yellow: #FFE45C;
+  --poster: Impact, "Haettenschweiler", "Helvetica Neue", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --hand: "Marker Felt", "Chalkboard SE", "Comic Neue", cursive;
+  --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --measure: 34rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999px; top: 0; padding: .5rem 1rem; background: var(--yellow); color: var(--marker); z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Poster type ---------- */
+.poster-title {
+  font-family: var(--poster);
+  font-weight: 900;
+  font-stretch: condensed;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: .92;
+  margin: 0;
+}
+
+/* ---------- The wall (top and bottom) ---------- */
+.wall { background: var(--wall); color: var(--paper); }
+.top { padding: 0 1.25rem; overflow: hidden; }
+
+.nav {
+  max-width: 76rem; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.1rem 0;
+}
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+.brand img { width: 40px; height: 40px; }
+.nav-links { display: flex; align-items: center; gap: 1.4rem; font-weight: 600; font-size: .95rem; }
+.nav-links a:not(.button) { text-decoration: none; opacity: .9; }
+.nav-links a:not(.button):hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+.hero { max-width: 76rem; margin: 0 auto; padding: 3.5rem 0 2.75rem; text-align: center; }
+.hero .poster-title { font-size: clamp(3.1rem, 10.5vw, 9.5rem); }
+.lede { max-width: var(--measure); margin: 1.6rem auto 0; font-size: 1.25rem; line-height: 1.5; color: #EAF3FC; }
+.cta { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+.fine { margin: 0; font-size: .875rem; line-height: 1.5; color: #CFE2F6; }
+.fine.dark { color: var(--ink-soft); }
+
+/* The download button: a yellow sticker, stuck on a little crooked. */
+.button {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--hand); font-size: 1.35rem; font-weight: 700;
+  color: var(--marker); background: var(--yellow);
+  padding: .8rem 1.5rem .75rem; border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 10px 24px rgba(10, 40, 90, .28);
+  transform: rotate(-1.5deg);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.button:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 14px 28px rgba(10, 40, 90, .32); }
+.button:active { transform: rotate(-1.5deg) translateY(1px); }
+.button.small { font-size: 1rem; padding: .45rem .9rem .4rem; transform: rotate(-2deg); }
+
+/* The poster itself, hung on the wall and running past the fold. */
+.hero-shot {
+  max-width: 76rem; margin: 0 auto -9rem; position: relative; z-index: 2;
+  animation: hang .9s cubic-bezier(.2,.8,.2,1) both .1s;
+}
+.hero-shot img { width: 100%; border-radius: 6px; box-shadow: 0 30px 60px rgba(4, 25, 60, .45), 0 4px 10px rgba(4, 25, 60, .25); }
+@keyframes hang { from { opacity: 0; transform: translateY(40px) rotate(.6deg); } to { opacity: 1; transform: none; } }
+
+/* ---------- Story: a sticky note ---------- */
+.story { padding: 13rem 1.25rem 2rem; display: flex; justify-content: center; }
+.sticky-note {
+  max-width: 30rem; background: #FFF07A; color: var(--marker);
+  padding: 1.6rem 1.8rem 1.8rem; transform: rotate(1.2deg);
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 12px 26px rgba(30, 30, 30, .16);
+  position: relative;
+}
+.sticky-note::before { /* a strip of tape */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(220, 234, 247, .75); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.sticky-note h2 { font-family: var(--hand); font-size: 1.6rem; margin: 0 0 .4rem; }
+.sticky-note p { font-family: var(--hand); font-size: 1.2rem; line-height: 1.5; margin: 0; }
+
+/* ---------- Features: each heading is a sticker on the calendar ---------- */
+.features { max-width: 76rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+.feature {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center; padding: clamp(3rem, 7vw, 6rem) 0;
+  border-top: 2px solid var(--shade);
+}
+.feature:first-child { border-top: 0; }
+.feature.flip .copy { order: 2; }
+.feature .copy p { max-width: var(--measure); margin: 1.2rem 0 0; color: #2F5F8F; }
+
+.sticker {
+  display: inline-block; margin: 0;
+  font-family: var(--hand); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.15;
+  color: var(--marker);
+  padding: .45rem .9rem .5rem; border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.12), 0 6px 14px rgba(13, 110, 181, .14);
+  background-image: linear-gradient(to bottom, rgba(255,255,255,.22) 0, rgba(255,255,255,.22) 14%, transparent 14%);
+}
+.sticker.orange { background-color: var(--orange); transform: rotate(-1deg); }
+.sticker.lime { background-color: var(--lime); transform: rotate(.8deg); }
+.sticker.purple { background-color: var(--purple); transform: rotate(-.6deg); }
+.sticker.red { background-color: var(--red); transform: rotate(.9deg); }
+.sticker.yellow { background-color: var(--yellow); transform: rotate(-.8deg); }
+
+.shot { margin: 0; }
+.shot img { width: 100%; border-radius: 8px; box-shadow: 0 18px 40px rgba(13, 60, 120, .2), 0 2px 6px rgba(13, 60, 120, .12); }
+.shot.card img { border-radius: 14px; }
+.shot.narrow { max-width: 30rem; justify-self: center; }
+.shot.widget { justify-self: center; max-width: 15rem; }
+.shot.widget img { box-shadow: none; }
+
+.looks-feature { grid-template-columns: 1fr; }
+.looks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.looks li { margin: 0; }
+.looks img { width: 100%; border-radius: 6px; box-shadow: 0 10px 24px rgba(13, 60, 120, .18); }
+.looks span { display: block; margin-top: .55rem; font-weight: 600; font-size: .95rem; }
+
+/* ---------- Install ---------- */
+.section-title { font-family: var(--poster); font-weight: 900; font-stretch: condensed; text-transform: uppercase; line-height: .95; font-size: clamp(2.4rem, 6vw, 4.2rem); margin: 0 0 1.5rem; color: var(--ink); }
+.install { max-width: 76rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; border-top: 2px solid var(--shade); text-align: center; }
+.steps { list-style: none; counter-reset: step; margin: 0 auto 2.4rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 60rem; text-align: left; }
+.steps li { counter-increment: step; background: var(--shade); border-radius: 10px; padding: 1.25rem 1.3rem 1.3rem; position: relative; }
+.steps li::before { content: counter(step); display: block; font-family: var(--poster); font-weight: 900; font-size: 2.8rem; line-height: 1; color: var(--ink); margin-bottom: .4rem; }
+.install .fine { margin-top: 1.4rem; }
+
+/* ---------- Questions ---------- */
+.faq { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 6rem; }
+.faq details { border-top: 2px solid var(--shade); padding: 1.1rem 0; }
+.faq details:last-of-type { border-bottom: 2px solid var(--shade); }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--poster); font-size: 1.6rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: .7rem 0 0; color: #2F5F8F; max-width: var(--measure); }
+
+/* ---------- Footer: back on the wall ---------- */
+.bottom { padding: 4.5rem 1.25rem 3.5rem; text-align: center; }
+.small-title { font-size: clamp(2.6rem, 8vw, 6rem); }
+.bottom p:last-child { margin: 1.2rem 0 0; color: #CFE2F6; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 860px) {
+  .feature, .feature.flip { grid-template-columns: 1fr; }
+  .feature.flip .copy { order: 0; }
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: 1fr; }
+  .hero-shot { margin-bottom: -4rem; }
+  .story { padding-top: 7rem; }
+  .nav-links a:not(.button) { display: none; }
+}
+@media (max-width: 520px) {
+  .brand span { font-size: .95rem; }
+  .lede { font-size: 1.1rem; }
+  .button { font-size: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-shot { animation: none; }
+  .button, .button:hover, .button:active { transition: none; }
+}
