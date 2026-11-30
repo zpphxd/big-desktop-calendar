@@ -48,6 +48,7 @@ final class WindowBridge: ObservableObject {
     var wallpaperURL: URL?
     var rightClick: ((NSEvent) -> Bool)?
     let shiftHover = ShiftHover()
+    var gridFrame: CGRect = .zero   // where this screen's year grid is (window coordinates, top-left origin)
     init(insets: EdgeInsets) { self.insets = insets }
 
     static func insets(for screen: NSScreen) -> EdgeInsets {

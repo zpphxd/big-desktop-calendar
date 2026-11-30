@@ -153,7 +153,7 @@ struct CalendarRootView: View {
                 }
             }
             .coordinateSpace(name: "root")
-            .onPreferenceChange(GridFrameKey.self) { gridFrame = $0 }
+            .onPreferenceChange(GridFrameKey.self) { gridFrame = $0; bridge.gridFrame = $0 }
             .onPreferenceChange(BodyFrameKey.self) { bodyFrame = $0 }
             .onPreferenceChange(CountdownMoreFrameKey.self) { moreFrame = $0 }
             .environment(\.colorScheme, theme.dark ? .dark : .light)

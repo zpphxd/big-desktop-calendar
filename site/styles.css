@@ -84,13 +84,33 @@ a { color: inherit; }
 .button:active { transform: rotate(-1.5deg) translateY(1px); }
 .button.small { font-size: 1rem; padding: .45rem .9rem .4rem; transform: rotate(-2deg); }
 
-/* The poster itself, hung on the wall and running past the fold. */
-.hero-shot {
-  max-width: 76rem; margin: 0 auto -9rem; position: relative; z-index: 2;
+/* The hero: a Mac screen showing the calendar in use, with marker notes around it. */
+.hero-stage { max-width: 76rem; margin: 0 auto -9rem; position: relative; z-index: 2; }
+.screen {
+  margin: 0; padding: 10px; border-radius: 18px;
+  background: #0E1726;
+  box-shadow: 0 30px 60px rgba(4, 25, 60, .45), 0 4px 10px rgba(4, 25, 60, .25), inset 0 0 0 1px rgba(255,255,255,.08);
   animation: hang .9s cubic-bezier(.2,.8,.2,1) both .1s;
 }
-.hero-shot img { width: 100%; border-radius: 6px; box-shadow: 0 30px 60px rgba(4, 25, 60, .45), 0 4px 10px rgba(4, 25, 60, .25); }
-@keyframes hang { from { opacity: 0; transform: translateY(40px) rotate(.6deg); } to { opacity: 1; transform: none; } }
+.screen video { display: block; width: 100%; height: auto; border-radius: 9px; background: #2470C2; }
+@keyframes hang { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+.scribble {
+  position: absolute; margin: 0; z-index: 3;
+  font-family: var(--hand); font-size: 1.35rem; line-height: 1.15; color: var(--yellow);
+  text-shadow: 0 1px 0 rgba(0,0,0,.15);
+}
+.scribble svg { position: absolute; width: 96px; height: 72px; fill: none; stroke: var(--yellow); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.scribble.left { left: -9.5rem; top: 2rem; transform: rotate(-4deg); text-align: right; }
+.scribble.left svg { right: -84px; top: 26px; }
+.scribble.right { right: -10rem; bottom: 16rem; transform: rotate(3deg); }
+.scribble.right svg { left: -88px; top: -46px; }
+@media (max-width: 1500px) { .scribble { display: none; } }
+
+/* Feature clips and stills */
+.shot video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--shade);
+  box-shadow: 0 18px 40px rgba(13, 60, 120, .2), 0 2px 6px rgba(13, 60, 120, .12); }
+.shot.card video { border-radius: 14px; }
 
 /* ---------- Story: a sticky note ---------- */
 .story { padding: 13rem 1.25rem 2rem; display: flex; justify-content: center; }
@@ -174,7 +194,8 @@ a { color: inherit; }
   .feature.flip .copy { order: 0; }
   .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: 1fr; }
-  .hero-shot { margin-bottom: -4rem; }
+  .hero-stage { margin-bottom: -4rem; }
+  .screen { padding: 6px; border-radius: 12px; }
   .story { padding-top: 7rem; }
   .nav-links a:not(.button) { display: none; }
 }
@@ -186,6 +207,6 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-shot { animation: none; }
+  .screen { animation: none; }
   .button, .button:hover, .button:active { transition: none; }
 }

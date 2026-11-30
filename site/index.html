@@ -46,10 +46,20 @@
       </div>
     </div>
 
-    <figure class="hero-shot">
-      <img src="/assets/hero.jpg" width="2400" height="1558"
-           alt="The Big Desktop Calendar filling a Mac desktop: twelve months by thirty-one days on one white poster, with colored sticker strips for trips, birthdays, holidays, countdowns at the top left and the next seven days on the right.">
-    </figure>
+    <div class="hero-stage">
+      <p class="scribble left" aria-hidden="true">the whole year,<br>always in view
+        <svg viewBox="0 0 120 90"><path d="M8 10 C 50 6, 92 22, 108 76" /><path d="M94 66 L108 78 L114 60" /></svg>
+      </p>
+      <p class="scribble right" aria-hidden="true">your Dock, windows<br>and files work<br>like always
+        <svg viewBox="0 0 120 90"><path d="M112 8 C 70 10, 28 30, 14 80" /><path d="M8 62 L14 80 L30 70" /></svg>
+      </p>
+      <figure class="screen">
+        <video class="clip" autoplay muted loop playsinline preload="auto" width="1800" height="1170"
+               poster="/assets/hero.jpg" aria-label="A Mac desktop with the calendar behind everything: a TextEdit window opens over it and is minimized to the Dock, the Desktop drawer opens and a PDF is dragged onto June 9, a Travel sticker is dragged from the kit onto June 5 and stretched into a trip written Lisbon plus Porto, its countdown appears, then holding Shift shows each day's details as the pointer glides across.">
+          <source src="/assets/hero.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
   </header>
 
   <main id="main">
@@ -64,33 +74,53 @@
       <article class="feature">
         <div class="copy">
           <h2 class="sticker orange">The whole year, one page</h2>
-          <p>Twelve months, thirty-one days, all at once. Past days get crossed off, weekends are shaded, and a progress bar shows how much of the year is left. Click any day to write on it, or drag across days to block out a trip.</p>
+          <p>Twelve months, thirty-one days, all at once. As the days go by they cross themselves off, countdowns tick down and the year bar fills, so you can see exactly how much year is left to use.</p>
         </div>
-        <figure class="shot"><img loading="lazy" src="/assets/grid-detail.jpg" width="1500" height="776" alt="A close look at January to July: trips as sticker strips, birthdays, holidays, handwritten notes, gold habit stars and crossed-off days."></figure>
+        <figure class="shot">
+          <video class="clip" muted loop playsinline preload="none" width="1860" height="696" poster="/assets/time.jpg"
+                 aria-label="Days crossing off one by one from March into April, with the countdowns at the top ticking down and the year progress bar filling.">
+            <source src="/assets/time.mp4" type="video/mp4">
+          </video>
+        </figure>
       </article>
 
       <article class="feature flip">
         <div class="copy">
           <h2 class="sticker lime">Stick it on</h2>
-          <p>Drag stickers from the kit onto any day. Same-color stickers on neighboring days join into one strip, and whatever you write on them shrinks to fit. There are birthday stickers, holiday stickers that land on the right dates every year, Misogi seals for your one big goal, and round stickers for wins, workouts and good days.</p>
+          <p>Drag a sticker from the kit onto a day and keep dragging to stretch it into a trip. Write on it and the words shrink to fit. There are birthday stickers, holidays that land on the right dates every year, Misogi seals for your one big goal, and round stickers for wins, workouts and good days.</p>
         </div>
-        <figure class="shot card"><img loading="lazy" src="/assets/stickers.jpg" width="1100" height="801" alt="The sticker kit: five color stickers, a birthday sticker, blue and gold Misogi seals, six round stickers, sticky notes and holiday strips."></figure>
+        <figure class="shot">
+          <video class="clip" muted loop playsinline preload="none" width="1140" height="834" poster="/assets/stickers.jpg"
+                 aria-label="An orange Travel sticker is dragged from the sticker kit onto June 5, stretched across to June 13, and Lisbon plus Porto is written on it.">
+            <source src="/assets/stickers.mp4" type="video/mp4">
+          </video>
+        </figure>
       </article>
 
       <article class="feature">
         <div class="copy">
           <h2 class="sticker purple">Plan the year that matters</h2>
-          <p>Pick one hard challenge for the year, your Misogi, and it starts counting down. Plan six mini adventures, one every other month, so the year has days that break the routine. Add a habit each quarter and tick it off every day; days where you did them all get a gold star.</p>
+          <p>Pick one hard challenge for the year, your Misogi, and it starts counting down. Plan six mini adventures, one every other month, so the year has days that break the routine. Add a habit each quarter and tick it off; days you did them all get a gold star.</p>
         </div>
-        <figure class="shot card"><img loading="lazy" src="/assets/plan.jpg" width="1100" height="1194" alt="The year plan card: a Misogi to run a 50K with its countdown, six mini-adventure slots, and four quarterly habits with a streak."></figure>
+        <figure class="shot card">
+          <video class="clip" muted loop playsinline preload="none" width="1110" height="1290" poster="/assets/plan.jpg"
+                 aria-label="The year plan card filling in: mini adventures appear for May, July, September and November, a second habit is typed in, and today's habit is ticked off.">
+            <source src="/assets/plan.mp4" type="video/mp4">
+          </video>
+        </figure>
       </article>
 
       <article class="feature flip">
         <div class="copy">
           <h2 class="sticker yellow">Hold Shift to peek</h2>
-          <p>Hold Shift and point at any day. A note opens right beside it with everything on that day: times, places, notes, stickers, habits. Let go and it's gone. It works even when another app is in front.</p>
+          <p>Hold Shift and point at any day. Everything on it opens right beside it: times, places, notes, stickers, habits, pinned files. Glide across the year and it follows you. Let go and it's gone. It works even when another app is in front.</p>
         </div>
-        <figure class="shot"><img loading="lazy" src="/assets/shift.jpg" width="2400" height="1558" alt="Holding Shift over March 19 shows a note with a 2pm quarterly review at HQ, its notes, a 6:30pm yoga class, and the day's habit."></figure>
+        <figure class="shot">
+          <video class="clip" muted loop playsinline preload="none" width="1500" height="900" poster="/assets/shift.jpg"
+                 aria-label="Holding Shift, the pointer glides from March 19 to June 9 and a note follows it showing each day's events, then the Lisbon trip with its location, notes and pinned itinerary.">
+            <source src="/assets/shift.mp4" type="video/mp4">
+          </video>
+        </figure>
       </article>
 
       <article class="feature">
@@ -98,7 +128,7 @@
           <h2 class="sticker red">Countdowns that keep you honest</h2>
           <p>Turn any day or sticker into a countdown. The nearest ones sit at the top of the calendar; when there are more, a little box opens the full list, or shows it when you hold Shift over it.</p>
         </div>
-        <figure class="shot card narrow"><img loading="lazy" src="/assets/countdowns.jpg" width="742" height="670" alt="A list of countdowns: Launch day in 27 days, Pay taxes in 28 days, Lisbon and Porto in 79 days, the Chicago Marathon and a 50K Misogi."></figure>
+        <figure class="shot card narrow"><img loading="lazy" src="/assets/countdowns.jpg" width="742" height="670" alt="A list of countdowns: Launch day, Pay taxes, Lisbon and Porto, the Chicago Marathon and a 50K Misogi, each with days to go."></figure>
       </article>
 
       <article class="feature flip">
@@ -114,25 +144,28 @@
           <h2 class="sticker purple">A private journal behind every day</h2>
           <p>Turn any day over and it becomes a journal page. It opens with Touch ID or your Mac password, locks itself when you step away, and is encrypted on your Mac. Page back through earlier entries any time.</p>
         </div>
-        <figure class="shot card"><img loading="lazy" src="/assets/journal.jpg" width="1100" height="1103" alt="A handwritten journal page on lined paper for Thursday, March 18, unlocked, with a lock button."></figure>
+        <figure class="shot card">
+          <video class="clip" muted loop playsinline preload="none" width="1020" height="1200" poster="/assets/journal.jpg"
+                 aria-label="The card for March 18 turns over into a lined journal page and an entry is written on it.">
+            <source src="/assets/journal.mp4" type="video/mp4">
+          </video>
+        </figure>
       </article>
 
-      <article class="feature looks-feature">
+      <article class="feature flip">
         <div class="copy">
           <h2 class="sticker lime">Pick a look</h2>
           <p>A white poster in blue, tan, gray or pink, a paper planner, a crisp Swiss grid, or dark glass over your wallpaper. It can follow your Mac's light and dark mode.</p>
         </div>
-        <ul class="looks" aria-label="Looks">
-          <li><img loading="lazy" src="/assets/look-neutral.jpg" width="1200" height="779" alt="Tan poster look"><span>Neutral</span></li>
-          <li><img loading="lazy" src="/assets/look-gray.jpg" width="1200" height="779" alt="Gray poster look"><span>Gray</span></li>
-          <li><img loading="lazy" src="/assets/look-pink.jpg" width="1200" height="779" alt="Pink poster look"><span>Pink</span></li>
-          <li><img loading="lazy" src="/assets/look-paper.jpg" width="1200" height="779" alt="Paper planner look"><span>Paper planner</span></li>
-          <li><img loading="lazy" src="/assets/look-swiss.jpg" width="1200" height="779" alt="Swiss grid look"><span>Swiss grid</span></li>
-          <li><img loading="lazy" src="/assets/look-glass.jpg" width="1200" height="779" alt="Dark glass look"><span>Midnight glass</span></li>
-        </ul>
+        <figure class="shot">
+          <video class="clip" muted loop playsinline preload="none" width="1512" height="982" poster="/assets/looks.jpg"
+                 aria-label="The calendar fading through its looks: blue, tan, gray and pink posters, a paper planner, a Swiss grid and dark glass.">
+            <source src="/assets/looks.mp4" type="video/mp4">
+          </video>
+        </figure>
       </article>
 
-      <article class="feature flip">
+      <article class="feature">
         <div class="copy">
           <h2 class="sticker yellow">Always there, never in the way</h2>
           <p>It sits on your desktop, behind your windows, on every screen. Press ⌃⌥C to lift it over everything and drop it back. Your desktop files are one click away in a drawer, and a small widget puts the calendar back if you ever take it down.</p>
@@ -159,6 +192,10 @@
         <p>Yes. No trial, no subscription, no account. The code is on GitHub under the MIT license.</p>
       </details>
       <details>
+        <summary>Can I still use my desktop?</summary>
+        <p>Yes. The calendar sits behind your windows, so apps work as usual and the Dock stays put. Your desktop files open from the Desktop drawer in the corner, where you can drag them in and out or pin one to a day. Press ⌃⌥C to bring the calendar in front, or uncover the real desktop any time.</p>
+      </details>
+      <details>
         <summary>Where is my calendar kept?</summary>
         <p>On your Mac, in your user folder. Nothing is sent anywhere. Journal pages are encrypted with a key kept in your Keychain. If you connect Apple Calendar, events you choose to sync go through Apple Calendar as usual.</p>
       </details>
@@ -181,5 +218,22 @@
     <p class="poster-title small-title">Plan a big year.</p>
     <p>Free and open source. <a href="https://github.com/zpphxd/big-desktop-calendar">Code on GitHub</a>, MIT license.</p>
   </footer>
+
+  <script>
+    // Clips play while they're on screen. With Reduce Motion on, they wait for a click instead.
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('video.clip').forEach(function (v) {
+        if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+        if (!('IntersectionObserver' in window)) { v.play(); return; }
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(function () {}); }
+            else v.pause();
+          });
+        }, { threshold: 0.1 }).observe(v);
+      });
+    })();
+  </script>
 </body>
 </html>
