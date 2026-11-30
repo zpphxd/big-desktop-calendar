@@ -2,7 +2,7 @@
 
 Your whole year, on your Mac's desktop. A giant wall calendar that lives behind your windows: every day of the year on one page, so the big things get planned first and the year doesn't slip by.
 
-**[Download for Mac](https://github.com/zpphxd/big-desktop-calendar/releases/latest/download/Big-Desktop-Calendar.dmg)** · free, open source, no account · macOS 14 Sonoma or later, Apple silicon and Intel
+**[Download for Mac](https://github.com/zpphxd/big-desktop-calendar/releases/latest/download/Big-Desktop-Calendar.dmg)** · [Website](https://big-desktop-calendar.vercel.app) · free, open source, no account · macOS 14 Sonoma or later, Apple silicon and Intel
 
 ![The Big Desktop Calendar on a Mac desktop](site/assets/hero.jpg)
 
