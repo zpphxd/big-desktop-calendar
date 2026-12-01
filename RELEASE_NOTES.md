@@ -1,0 +1,2 @@
+- **Updates itself.** New versions now download and install on their own, the next time the app quits or your Mac restarts. Turn that off, or check right away, in Settings → General → Updates.
+- **Check for Updates…** in the calendar icon's menu in the menu bar.
