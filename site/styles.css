@@ -70,7 +70,7 @@ a { color: inherit; }
 
 /* ---------- The wall (top and bottom) ---------- */
 .wall { background: var(--wall); color: var(--paper); }
-.top { padding: 0 1.5rem; overflow: hidden; }
+.top { padding: 0 1.5rem; overflow-x: clip; }
 
 .nav {
   max-width: 74rem; margin: 0 auto;
