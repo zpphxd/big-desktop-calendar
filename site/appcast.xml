@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>The Big Desktop Calendar</title>
+    <link>https://big-desktop-calendar.vercel.app/</link>
+    <description>Updates for The Big Desktop Calendar.</description>
+    <language>en</language>
+    <item>
+      <title>Version 1.1.0</title>
+      <pubDate>Tue, 01 Dec 2026 01:29:37 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+- **Updates itself.** New versions now download and install on their own, the next time the app quits or your Mac restarts. Turn that off, or check right away, in Settings → General → Updates.
+- **Check for Updates…** in the calendar icon's menu in the menu bar.
+]]></description>
+      <enclosure url="https://github.com/zpphxd/big-desktop-calendar/releases/download/v1.1.0/Big-Desktop-Calendar-update.dmg" sparkle:edSignature="xF3osGk39kNuhH/GKGZyEF5WLHbR8rZ0i5pybBHAoZBlHAq3J9wOVtQ9kW3Wxli8fyWIiZtQPSfb63DUDEbkAw==" length="4795912" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
