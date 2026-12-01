@@ -7,6 +7,7 @@ extension Notification.Name {
     static let bigCalendarShowDesktop = Notification.Name("BigCalendarShowDesktop")
     static let bigCalendarOpenSettings = Notification.Name("BigCalendarOpenSettings")
     static let bigCalendarRemove = Notification.Name("BigCalendarRemove")
+    static let bigCalendarCheckForUpdates = Notification.Name("BigCalendarCheckForUpdates")
 }
 
 private struct GridFrameKey: PreferenceKey {

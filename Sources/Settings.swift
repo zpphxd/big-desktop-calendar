@@ -78,6 +78,12 @@ struct SettingsView: View {
 
 private struct GeneralSettings: View {
     @ObservedObject var store: CalendarStore
+    // Sparkle reads this same setting (its default comes from Info.plist).
+    @AppStorage("SUAutomaticallyUpdate") private var autoUpdate = true
+    private var version: String {
+        let info = Bundle.main.infoDictionary
+        return "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
+    }
 
     var body: some View {
         Form {
@@ -102,6 +108,18 @@ private struct GeneralSettings: View {
                 Text("Off: every month starts at column 1, like a printed wall calendar. On: weekends stack into stripes.")
                     .font(.caption).foregroundStyle(.secondary)
             } header: { Text("Days") }
+
+            Section {
+                LabeledContent("Version", value: version)
+                Toggle("Download and install updates automatically", isOn: $autoUpdate)
+                HStack {
+                    Text(autoUpdate ? "It checks once a day. A new version installs the next time the app quits or your Mac restarts."
+                                    : "It still checks once a day and asks before installing anything.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Check Now") { NotificationCenter.default.post(name: .bigCalendarCheckForUpdates, object: nil) }
+                }
+            } header: { Text("Updates") }
         }
         .formStyle(.grouped)
     }

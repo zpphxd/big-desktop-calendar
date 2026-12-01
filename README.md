@@ -25,7 +25,7 @@ A paper wall calendar is the best way to see a year: the whole thing on one shee
 
 ## Privacy
 
-Everything stays on your Mac, in `~/Library/Application Support/BigCalendar`. Nothing is sent anywhere and there's no analytics. Journal pages are encrypted (AES-GCM) with a key kept in your Keychain. Apple Calendar events go through Apple Calendar as usual, only if you connect it.
+Everything stays on your Mac, in `~/Library/Application Support/BigCalendar`. Nothing about you or your calendar is sent anywhere and there's no analytics. Once a day the app checks the website for a new version ([Sparkle](https://sparkle-project.org)); you can turn automatic updates off in Settings → General. Journal pages are encrypted (AES-GCM) with a key kept in your Keychain. Apple Calendar events go through Apple Calendar as usual, only if you connect it.
 
 ## Build from source
 
@@ -34,10 +34,21 @@ You need Xcode's command line tools (Swift 6) on macOS 14 or later.
 ```bash
 ./build.sh            # build for this Mac into build/
 ./build.sh install    # build and install to ~/Applications
-./release.sh          # universal build, notarized .dmg in dist/ (needs a Developer ID and a notarytool profile)
 ```
 
-Without a Developer ID certificate the app is signed locally: it runs on your Mac, but the widget won't appear in the gallery.
+The first build fetches [Sparkle](https://sparkle-project.org) 2.10.1 from its official release into `Vendor/` and checks its checksum. Without a Developer ID certificate the app is signed locally: it runs on your Mac, but the widget won't appear in the gallery.
+
+## Releasing an update
+
+Write what's new in `RELEASE_NOTES.md`, then:
+
+```bash
+./release.sh 1.2.0    # set the version, build for Apple silicon and Intel, notarize, sign the update
+./release.sh publish  # put it on GitHub, then push site/appcast.xml; everyone's app updates itself
+tools/downloads.sh    # downloads so far: installs from the website, and updates, per version
+```
+
+Releasing needs a Developer ID certificate, a `bigcal` notarytool keychain profile, and the Sparkle signing key in the Keychain (`Vendor/Sparkle/bin/generate_keys --account big-desktop-calendar`). Back the key up somewhere safe (`generate_keys --account big-desktop-calendar -x <file>`): updates can only be signed with it.
 
 The website lives in `site/` (plain HTML and CSS) and deploys to Vercel as-is. The app icon is drawn by `tools/make-icon.swift`.
 

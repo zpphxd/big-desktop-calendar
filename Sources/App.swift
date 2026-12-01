@@ -4,6 +4,7 @@ import Combine
 import CoreImage
 import Observation
 import ServiceManagement
+import Sparkle
 import SwiftUI
 
 @main
@@ -85,8 +86,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var hotKeyRef: EventHotKeyRef?
     private var cancellables = Set<AnyCancellable>()
     private let desktopLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
+    /// Sparkle: checks the website's update feed once a day and installs new versions (see Info.plist).
+    private var updater: SPUStandardUpdaterController!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
         // Back after "Remove from Desktop": it opens at login again if it did before.
         if UserDefaults.standard.bool(forKey: "reEnableLoginOnReturn") {
             UserDefaults.standard.removeObject(forKey: "reEnableLoginOnReturn")
@@ -126,6 +130,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         nc.addObserver(forName: .bigCalendarRemove, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.removeFromDesktop() }
+        }
+        nc.addObserver(forName: .bigCalendarCheckForUpdates, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.checkForUpdates() }
         }
         nc.addObserver(forName: .bigCalendarShowDesktop, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.setShowingDesktop(true) }
@@ -436,6 +443,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NotificationCenter.default.post(name: .bigCalendarFind, object: nil)
     }
 
+    /// Looks for a new version now and shows what it finds; an update installs and relaunches right away.
+    @objc private func checkForUpdates() {
+        endPeek()
+        NSApp.activate(ignoringOtherApps: true)
+        updater.checkForUpdates(nil)
+    }
+
     @objc private func toggleLoginItem() {
         let service = SMAppService.mainApp
         do {
@@ -481,6 +495,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let login = menu.addItem(withTitle: "Open at Login", action: #selector(toggleLoginItem), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        menu.addItem(withTitle: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "").target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Remove from Desktop…", action: #selector(confirmRemove), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Quit Big Desktop Calendar", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
@@ -513,6 +528,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let appItem = NSMenuItem()
         appItem.submenu = NSMenu()
         appItem.submenu!.addItem(withTitle: "Settings…", action: #selector(openSettingsFromMenu), keyEquivalent: ",").target = self
+        appItem.submenu!.addItem(withTitle: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "").target = self
         appItem.submenu!.addItem(withTitle: "Quit Big Desktop Calendar", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         main.addItem(appItem)
 

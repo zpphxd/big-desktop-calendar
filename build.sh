@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Big Desktop Calendar.app (with its widget inside).
+# Builds Big Desktop Calendar.app (with its widget and the Sparkle updater inside).
 #   ./build.sh            build for this Mac
 #   ./build.sh install    build, then install to ~/Applications
 #   ./build.sh universal  build for Apple silicon and Intel, with secure timestamps (used by release.sh)
@@ -10,16 +10,36 @@ MODE="${1:-}"
 NAME="Big Desktop Calendar"
 APP="build/$NAME.app"
 APPEX="$APP/Contents/PlugIns/BigDesktopCalendarWidgets.appex"
+
+# Sparkle (https://sparkle-project.org) keeps the app up to date. It's fetched once from its
+# official release and checked against a known checksum; it isn't kept in the repository.
+SPARKLE_VERSION=2.10.1
+SPARKLE_SHA256=1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27
+SPARKLE=Vendor/Sparkle
+if [[ "$(cat "$SPARKLE/VERSION" 2>/dev/null)" != "$SPARKLE_VERSION" ]]; then
+  echo "Fetching Sparkle $SPARKLE_VERSION…"
+  rm -rf "$SPARKLE" && mkdir -p "$SPARKLE"
+  TMP=$(mktemp -d)
+  curl -fsSL -o "$TMP/sparkle.tar.xz" "https://github.com/sparkle-project/Sparkle/releases/download/$SPARKLE_VERSION/Sparkle-$SPARKLE_VERSION.tar.xz"
+  echo "$SPARKLE_SHA256  $TMP/sparkle.tar.xz" | shasum -a 256 -c - >/dev/null \
+    || { echo "The Sparkle download didn't match its checksum, so it wasn't used."; rm -rf "$TMP" "$SPARKLE"; exit 1; }
+  tar -xJf "$TMP/sparkle.tar.xz" -C "$SPARKLE" Sparkle.framework bin
+  rm -rf "$TMP"
+  echo "$SPARKLE_VERSION" > "$SPARKLE/VERSION"
+fi
+
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APPEX/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks" "$APPEX/Contents/MacOS"
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Widgets/Info.plist "$APPEX/Contents/Info.plist"
+ditto "$SPARKLE/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 
 compile() {   # compile <arch-or-empty> <app binary> <widget binary>
   local target=()
   [[ -n "$1" ]] && target=(-target "$1-apple-macos14.0")
-  swiftc -O -parse-as-library ${target[@]+"${target[@]}"} Sources/*.swift -o "$2"
+  swiftc -O -parse-as-library ${target[@]+"${target[@]}"} -F "$SPARKLE" -framework Sparkle \
+    -Xlinker -rpath -Xlinker @executable_path/../Frameworks Sources/*.swift -o "$2"
   swiftc -O -parse-as-library -application-extension -module-name BigDesktopCalendarWidgets ${target[@]+"${target[@]}"} Widgets/*.swift -o "$3"
 }
 
@@ -42,8 +62,17 @@ if [[ -z "$SIGN_ID" ]]; then
   echo "No Developer ID certificate found: signing locally (no widget, and other Macs will warn)."
   SIGN_ID="-"; STAMP=()
 fi
-codesign --force --sign "$SIGN_ID" ${STAMP[@]+"${STAMP[@]}"} --options runtime --entitlements Widgets/Widgets.entitlements "$APPEX"
-codesign --force --sign "$SIGN_ID" ${STAMP[@]+"${STAMP[@]}"} --options runtime --entitlements BigDesktopCalendar.entitlements "$APP"
+sign() { codesign --force --sign "$SIGN_ID" ${STAMP[@]+"${STAMP[@]}"} --options runtime "$@"; }
+
+# Sparkle's helpers first, inside out, as its documentation asks.
+FW="$APP/Contents/Frameworks/Sparkle.framework"
+sign "$FW/Versions/B/XPCServices/Installer.xpc"
+sign --preserve-metadata=entitlements "$FW/Versions/B/XPCServices/Downloader.xpc"
+sign "$FW/Versions/B/Autoupdate"
+sign "$FW/Versions/B/Updater.app"
+sign "$FW"
+sign --entitlements Widgets/Widgets.entitlements "$APPEX"
+sign --entitlements BigDesktopCalendar.entitlements "$APP"
 echo "Built $APP"
 
 if [[ "$MODE" == "install" ]]; then
